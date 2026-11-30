@@ -96,8 +96,7 @@ The checker derives its scan roots from the manifest's listed files, so no `--so
 ```bash
 if [[ -f ci/manifest-drift/check_manifest_drift.py ]]; then
   # The same flags the shipped CI workflow uses (ci/workflows/convention-check.yml). Without
-  # --strict an unlisted file is a warning and the exit is 0, so this ran green locally and the
-  # identical checker failed in CI on the identical file (#113).
+  # --strict an unlisted file is only a warning and exits 0, so a local run would pass where CI fails.
   python ci/manifest-drift/check_manifest_drift.py --require-manifest --strict
 else
   echo "SKIPPED: ci/manifest-drift/check_manifest_drift.py not installed: run /hitl:dev-start-brownfield Step 3, or copy it from the plugin's shared/ci/manifest-drift/. Manifest drift was NOT checked."

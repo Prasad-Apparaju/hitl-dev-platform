@@ -172,7 +172,7 @@ if [[ -n "$PLUGIN_ROOT" && -d "$PLUGIN_ROOT/shared/ci/first-pass" ]]; then
     [[ ! -f .github/workflows/first-pass-check.yml ]] && cp "$PLUGIN_ROOT/shared/ci-workflows/first-pass-check.yml" .github/workflows/
   fi
 fi
-# Compound-agentic surface (#10): validator + posture-view generator; preserve the repo's manifest-waivers.yaml.
+# Compound-agentic surface: validator + posture-view generator; preserve the repo's manifest-waivers.yaml.
 if [[ -n "$PLUGIN_ROOT" && -d "$PLUGIN_ROOT/shared/ci/manifest-agentic" ]]; then
   mkdir -p ci/manifest-agentic tools/manifest-agentic
   cp "$PLUGIN_ROOT/shared/ci/manifest-agentic/"*.py ci/manifest-agentic/ 2>/dev/null

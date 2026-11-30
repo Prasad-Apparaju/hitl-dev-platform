@@ -55,9 +55,7 @@ the escape exists.
 
 ## The script
 
-One script, five modes: `show`, `off`, `on`, `reset`, `write`. It used to be three near-identical
-copies, which is how the repo-root fix, the fence fix and the traceback fix each reached some
-commands and not others. Every fix now lands once.
+One script, five modes: `show`, `off`, `on`, `reset`, `write`, so every fix lands in all five at once.
 
 **Every marker test anchors to the start of a line and masks fenced regions first. Both are
 load-bearing.** A real marker begins its own line, so counting unanchored strings makes ordinary
@@ -402,9 +400,9 @@ Expect to iterate. Say so:
 ## Writing it
 
 **Nothing the person said gets pasted into the script. Not their answers, not their name.** Both are
-passed in as arguments, because text substituted into Python source is read as Python: a `%` used to
-crash the write, a Windows path used to save with its backslashes swallowed as escape codes, and a
-`git config user.name` containing quotes or `"""` could break out of the marker entirely.
+passed in as arguments, because text substituted into Python source is read as Python: a `%` crashes
+the write, a Windows path loses its backslashes as escape codes, and a `git config user.name`
+containing quotes or `"""` breaks out of the marker.
 
 So: set `LENGTH`, `WORKINGS`, `OPEN_WITH`, `DISAGREEMENTS` and optionally `TONE` to what they told
 you, then run the script with `write`. Quotes, `%`, backslashes and braces all survive verbatim that

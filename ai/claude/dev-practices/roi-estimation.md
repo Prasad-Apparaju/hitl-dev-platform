@@ -103,13 +103,13 @@ At the Verify PR Completeness step, copy the completed `token_tracking.actual` i
 
 ### Estimation method (Impact Analysis step)
 
-`/hitl:dev-apply-change` estimates cost from artifact file sizes:
+`/hitl:architect-design-feature` estimates cost from artifact file sizes:
 
 | Input | Token estimate |
 |-------|---------------|
 | File content | chars ÷ 4 |
-| Claude Sonnet 4.6 input rate | $3 / M tokens |
-| Claude Sonnet 4.6 output rate | $15 / M tokens |
+| Input rate | The published rate of the model the step runs on (Claude Opus 5.5: $4 / M tokens) |
+| Output rate | The published rate of the model the step runs on (Claude Opus 5.5: $20 / M tokens) |
 | Typical output/input ratio | 0.3× for review steps; 0.5× for generation steps |
 
 Estimates are intentionally rough. The registry calibrates them over time — if actual consistently exceeds estimated by >50%, adjust the ratio for that phase.
