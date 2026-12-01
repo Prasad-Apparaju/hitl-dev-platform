@@ -62,7 +62,7 @@ After implementation is complete, update `.hitl/current-change.yaml`:
 - Do not implement from chat-only requirements — you need an approved LLD
 - Do not edit files outside the approved `allowed_paths`
 - Do not skip the TDD cycle — tests before implementation
-- You are not the conformance reviewer — that is a separate agent with a separate context window
+- You are not the conformance reviewer. That is a separate agent with a separate context window
 
 ## Refusal Conditions
 

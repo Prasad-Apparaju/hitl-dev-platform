@@ -24,6 +24,16 @@ All notable changes to the HITL plugin are documented here.
   correlation key per flow. Not in this fix: a deterministic log-field rule (Semgrep or a script);
   the conventions check lists the calls and the review judges them.
 
+### Changed
+
+- **The five reviewer agents run at high effort** (architect, ops release, PM, QA and spec
+  conformance). Their reviews now stay thorough when the session runs at a lower effort, at the
+  cost of more tokens and time per review. `CLAUDE_CODE_EFFORT_LEVEL` still overrides it.
+- **Skill text tuned for current Claude models.** The ROI estimate uses the rate of the model a
+  step runs on instead of an older model's prices, and names the skill that writes the estimate.
+  The implementer's start-up checks are worded plainly, and history notes and issue numbers are
+  out of skill prose and comments. No skill does anything different.
+
 ## [2.18.0] — 2026-10-08
 
 ### Added

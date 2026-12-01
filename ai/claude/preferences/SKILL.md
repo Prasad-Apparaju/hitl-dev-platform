@@ -70,9 +70,7 @@ MODE=show          # show | off | on | reset | write
 python3 - "$MODE" "$LENGTH" "$WORKINGS" "$OPEN_WITH" "$DISAGREEMENTS" "$TONE" <<'PY'
 import io, os, re, subprocess, sys
 
-# ONE script, five modes. These were three near-identical copies, and every copy was a place a fix
-# could fail to reach: the repo-root fix, the fence fix and the traceback fix each landed in some
-# copies and not others, and each gap was a separate reported defect. Shared logic lives here once.
+# One script, five modes. Shared logic lives here once, so a fix reaches every mode.
 MODE = (sys.argv[1] if len(sys.argv) > 1 else "").strip().lower()
 if MODE not in ("show", "off", "on", "reset", "write"):
     raise SystemExit("Pass one of: show, off, on, reset, write. Nothing changed.")
@@ -400,9 +398,9 @@ Expect to iterate. Say so:
 ## Writing it
 
 **Nothing the person said gets pasted into the script. Not their answers, not their name.** Both are
-passed in as arguments, because text substituted into Python source is read as Python: a `%` crashes
-the write, a Windows path loses its backslashes as escape codes, and a `git config user.name`
-containing quotes or `"""` breaks out of the marker.
+passed in as arguments, because text substituted into Python source is read as Python: a `%` would crash
+the write, a Windows path would lose its backslashes as escape codes, and a `git config user.name`
+containing quotes or `"""` would break out of the marker.
 
 So: set `LENGTH`, `WORKINGS`, `OPEN_WITH`, `DISAGREEMENTS` and optionally `TONE` to what they told
 you, then run the script with `write`. Quotes, `%`, backslashes and braces all survive verbatim that
